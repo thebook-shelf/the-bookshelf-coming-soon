@@ -24,7 +24,37 @@
     .club-footer strong{font-family:'Playfair Display',Georgia,serif;color:#173f30;font-size:18px}
     .club-footer small{font-size:10px;letter-spacing:1.5px}
     .policy-panel,.membership-form-card,.member-lookup-card{scroll-margin-top:24px}
-    @media(max-width:680px){.club-header{align-items:flex-start;flex-direction:column;padding:16px}.club-nav{justify-content:flex-start;gap:12px 18px}.club-nav a{font-size:11px}}
+    /* Readers Club page typography and responsive navigation */
+    body{font-family:'DM Sans',Arial,sans-serif!important;line-height:1.6}
+    .page-hero,.page-hero p,.policy-intro,.policy-intro p,.policy-panel,.policy-panel p,.policy-panel li{font-family:'DM Sans',Arial,sans-serif}
+    .page-hero h1,.policy-intro h2,.policy-panel h2,.club-brand strong,.club-footer strong{font-family:'Playfair Display',Georgia,serif}
+    .club-menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #e8dfc9;border-radius:8px;background:#f7f4e9;color:#173f30;font-size:23px;line-height:1;cursor:pointer}
+    .club-nav{transition:opacity .2s ease}
+    @media(max-width:680px){
+      .club-header{width:calc(100% - 28px);margin:12px auto 0;padding:13px 14px;align-items:center;flex-direction:row;flex-wrap:wrap;gap:10px}
+      .club-brand{gap:9px}.club-mark{width:36px;height:36px;font-size:18px}.club-brand strong{font-size:19px}.club-brand small{font-size:8px;letter-spacing:1.35px}
+      .club-menu-toggle{display:inline-flex;margin-left:auto}
+      .club-nav{display:none;flex-basis:100%;width:100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding-top:8px;border-top:1px solid #eee8d9}
+      .club-nav.is-open{display:flex}.club-nav a{font-size:13px;padding:11px 7px;border-bottom:1px solid #f0ede4}
+      .page-hero{padding:48px 0 42px}
+      .page-hero .container{width:calc(100% - 36px);margin:0 auto}
+      .page-hero .eyebrow{font-size:10px;letter-spacing:1.7px}
+      .page-hero h1{font-size:clamp(39px,10vw,48px);line-height:1.08;letter-spacing:-1.3px;margin:15px 0}
+      .page-hero p{font-size:15px;line-height:1.75;max-width:100%}
+      .section-pad{padding:48px 0}
+      .membership-policy{width:calc(100% - 32px)}
+      .policy-intro{margin-bottom:24px;padding:0 4px}
+      .policy-intro h2{font-size:clamp(23px,6.2vw,29px);line-height:1.2}
+      .policy-intro p{font-size:14px;line-height:1.65}
+      .policy-panel{padding:22px 19px;border-radius:14px}
+      .policy-panel h2{font-size:1.3rem;line-height:1.25}
+      .policy-panel p,.policy-panel li{font-size:14px;line-height:1.75}
+    }
+    @media(max-width:380px){.club-header{width:calc(100% - 20px)}.page-hero .container{width:calc(100% - 30px)}.page-hero h1{font-size:38px}.membership-policy{width:calc(100% - 24px)}}
+    .back-to-top{position:fixed;right:20px;bottom:22px;z-index:999;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:#173f30;color:#fffdf6;box-shadow:0 5px 18px rgba(20,45,32,.24);font:700 23px/1 'DM Sans',Arial,sans-serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+    .back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+    .back-to-top:focus-visible{outline:3px solid #c49b50;outline-offset:3px}
+    @media(max-width:680px){.back-to-top{right:14px;bottom:16px;width:44px;height:44px}}
 
     .membership-policy{max-width:900px;margin:0 auto}
     .policy-intro{text-align:center;max-width:720px;margin:0 auto 34px}
@@ -99,7 +129,8 @@
     <span class="club-mark" aria-hidden="true">✦</span>
     <span><strong>The Book Shelf</strong><small>BOOKS &amp; CREATIVE FINDS</small></span>
   </a>
-  <nav class="club-nav" aria-label="Readers Club navigation">
+  <button class="club-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="club-navigation">☰</button>
+  <nav class="club-nav" id="club-navigation" aria-label="Readers Club navigation">
     <a href="#membership-benefits">Membership Benefits</a>
     <a href="#apply">Join for Free</a>
     <a href="#member-lookup-title">Already a Member?</a>
@@ -311,6 +342,30 @@
   <small>© 2027 The Book Shelf. All rights reserved.</small>
 </footer>
 
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+(function(){
+  const toggle=document.querySelector('.club-menu-toggle');
+  const nav=document.getElementById('club-navigation');
+  if(toggle&&nav){
+    toggle.addEventListener('click',function(){
+      const open=nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+      toggle.textContent=open?'×':'☰';
+    });
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');toggle.textContent='☰';
+    }));
+  }
+  const back=document.getElementById('back-to-top');
+  if(back){
+    const update=()=>back.classList.toggle('is-visible',window.scrollY>360);
+    window.addEventListener('scroll',update,{passive:true});update();
+    back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  }
+})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 

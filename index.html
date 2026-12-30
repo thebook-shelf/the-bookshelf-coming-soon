@@ -54,7 +54,12 @@
     <div class="club-note"><strong>The Book Shelf Readers Club</strong><br>Our physical bookstore and full online store are being prepared. Join the Readers Club for free now, so your membership is ready to support you when you shop with us in-store and online. <br><a class="discover-link" href="membership.html">Discover The Book Shelf &amp; Membership <span aria-hidden="true">&nbsp;→</span></a></div>
     <div class="footer">GWARKO · LALITPUR · NEPAL<br>PAN: 108483925<br><a href="readers-club-privacy.html">Privacy Policy</a> · <a href="readers-club-terms.html">Membership Terms &amp; Conditions</a></div>
   </main>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
   <script>
+    const backToTop=document.getElementById('back-to-top');
+    function updateBackToTop(){backToTop.classList.toggle('is-visible',window.scrollY>360)}
+    window.addEventListener('scroll',updateBackToTop,{passive:true});updateBackToTop();
+    backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
     const launchDate = new Date('2027-02-01T00:00:00+05:45').getTime();
     function updateCountdown(){
       const distance=launchDate-Date.now();

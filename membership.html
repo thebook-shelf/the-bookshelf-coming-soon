@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Readers Club Membership | The Book Shelf</title>
+  <meta name="description" content="Discover The Book Shelf Readers Club, explore free lifetime membership benefits and apply online.">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{background:#f7f4e9!important}
+    .club-header{width:min(1120px,calc(100% - 36px));margin:22px auto 0;padding:18px 22px;background:#fffdf6;border:1px solid #e8dfc9;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 28px rgba(30,55,35,.05)}
+    .club-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#173f30;min-width:0}
+    .club-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#173f30;color:#e6d6aa;font-size:21px;flex:none}
+    .club-brand strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.1}
+    .club-brand small{display:block;margin-top:5px;font-size:9px;letter-spacing:1.7px;color:#987b46}
+    .club-nav{display:flex;align-items:center;justify-content:flex-end;gap:22px;flex-wrap:wrap}
+    .club-nav a{color:#285b43;text-decoration:none;font-size:12px;font-weight:700}
+    .club-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+    .club-footer{width:min(1120px,calc(100% - 36px));margin:0 auto 28px;padding:26px 18px;text-align:center;border-top:1px solid #e3dfd2;color:#77776d;display:flex;flex-direction:column;gap:7px;font-size:12px}
+    .club-footer strong{font-family:'Playfair Display',Georgia,serif;color:#173f30;font-size:18px}
+    .club-footer small{font-size:10px;letter-spacing:1.5px}
+    .policy-panel,.membership-form-card,.member-lookup-card{scroll-margin-top:24px}
+    @media(max-width:680px){.club-header{align-items:flex-start;flex-direction:column;padding:16px}.club-nav{justify-content:flex-start;gap:12px 18px}.club-nav a{font-size:11px}}
+
+    .membership-policy{max-width:900px;margin:0 auto}
+    .policy-intro{text-align:center;max-width:720px;margin:0 auto 34px}
+    .policy-intro h2{margin:8px 0 12px}
+    .policy-panel{background:#fff;border:1px solid #e8e3d9;border-radius:18px;padding:clamp(22px,4vw,42px);box-shadow:0 12px 35px rgba(40,35,25,.05)}
+    .policy-panel h2{font-family:'Playfair Display',serif;font-size:1.45rem;margin:28px 0 12px;color:#263f32}
+    .policy-panel h2:first-child{margin-top:0}
+    .policy-panel p{line-height:1.75;margin:0 0 12px}
+    .policy-panel ul{padding-left:22px;margin:0 0 18px}
+    .policy-panel li{line-height:1.75;padding-left:4px;margin:4px 0}
+    .policy-highlight{background:#f4f5ee;border-left:4px solid #657d57;border-radius:8px;padding:16px 18px;margin:14px 0}
+    .policy-highlight p:last-child{margin-bottom:0}
+    .policy-thanks{text-align:center;font-weight:700;color:#304b38;margin:30px 0 0!important}
+
+    .membership-form-wrap{max-width:760px;margin:0 auto 34px}
+    .membership-form-card{background:#fff;border:1px solid #e8e3d9;border-radius:18px;padding:clamp(22px,4vw,38px);box-shadow:0 12px 35px rgba(40,35,25,.05)}
+    .membership-form-card h2{font-family:'Playfair Display',serif;color:#263f32;font-size:1.55rem;margin:0 0 8px}
+    .membership-form-card>p{color:#6b7069;line-height:1.65;margin:0 0 22px}
+    .membership-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .membership-field{display:flex;flex-direction:column;gap:7px;font-size:.9rem;font-weight:600;color:#303a32}
+    .membership-field input{width:100%;min-height:48px;border:1px solid #dcded6;border-radius:9px;padding:11px 13px;font:inherit;font-weight:400;background:#fff;color:#202720;box-sizing:border-box}
+    .membership-field input:focus{outline:2px solid #aab99e;outline-offset:1px;border-color:#657d57}
+    .membership-consent{display:flex;align-items:flex-start;gap:10px;margin-top:18px;color:#566052;font-size:.82rem;line-height:1.6;font-weight:500}
+    .membership-consent input{width:17px;height:17px;flex:none;margin:2px 0 0;accent-color:#263f32}
+    .membership-consent a{color:#285b43;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+    .membership-submit{margin-top:20px;width:100%;min-height:50px;border:0;border-radius:9px;background:#263f32;color:#fff;font-weight:700;cursor:pointer;padding:12px 18px}
+    .membership-submit:disabled{opacity:.65;cursor:wait}
+
+    .membership-form-message{margin:14px 0 0;padding:12px 14px;border-radius:9px;display:none;line-height:1.5;font-size:.9rem}
+    .membership-form-message.is-visible{display:block}
+    .membership-form-message.is-success{background:#edf6ed;color:#24542c;border:1px solid #cfe5d0}
+    .membership-form-message.is-error{background:#fff1ee;color:#8a3025;border:1px solid #f0d0c9}
+    .membership-form-note{font-size:.8rem;color:#777;margin:12px 0 0;line-height:1.5}
+
+    /* Member verification */
+    .member-lookup-wrap{max-width:760px;margin:0 auto 34px}
+    .member-lookup-card{background:#fff;border:1px solid #e8e3d9;border-radius:18px;padding:clamp(22px,4vw,38px);box-shadow:0 12px 35px rgba(40,35,25,.05)}
+    .member-lookup-card h2{font-family:'Playfair Display',serif;color:#263f32;font-size:1.55rem;margin:0 0 8px}
+    .member-lookup-card>p{color:#6b7069;line-height:1.65;margin:0 0 22px}
+    .member-profile{display:none;margin-top:22px;border:1px solid #e3e7df;border-radius:13px;overflow:hidden}
+    .member-profile.is-visible{display:block}
+    .member-profile-heading{background:#f4f5ee;padding:20px}
+    .member-profile-heading h3{font-family:'Playfair Display',serif;color:#263f32;font-size:1.35rem;margin:0 0 5px}
+    .member-profile-heading p{margin:0;color:#667064;font-size:.9rem}
+    .member-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+    .member-profile-item{padding:15px 18px;border-bottom:1px solid #eee;border-right:1px solid #eee;min-width:0}
+    .member-profile-item:nth-child(even){border-right:0}
+    .member-profile-label{display:block;font-size:.75rem;color:#777;margin-bottom:5px}
+    .member-profile-value{display:block;font-size:.94rem;font-weight:600;color:#263f32;overflow-wrap:anywhere}
+    .member-points{background:#f4f5ee;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .member-points span{color:#52604f;font-size:.9rem}
+    .member-points strong{font-size:1.5rem;color:#263f32}
+    .member-profile-note{padding:13px 18px;color:#777;font-size:.8rem;line-height:1.5;margin:0!important}
+    .member-status{display:inline-block;padding:5px 10px;border-radius:30px;background:#edf6ed;color:#24542c;font-size:.8rem;font-weight:700}
+    .member-status.inactive{background:#fff1ee;color:#8a3025}
+    .member-status.pending{background:#fff6e5;color:#805b18}
+
+    @media(max-width:600px){
+      .policy-panel,.membership-form-card,.member-lookup-card{border-radius:12px}
+      .policy-panel h2{font-size:1.25rem}
+      .membership-form-grid,.member-profile-grid{grid-template-columns:1fr}
+      .member-profile-item{border-right:0}
+      .member-points strong{font-size:1.3rem}
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="club-header">
+  <a class="club-brand" href="index.html" aria-label="The Book Shelf Readers Club home">
+    <span class="club-mark" aria-hidden="true">✦</span>
+    <span><strong>The Book Shelf</strong><small>BOOKS &amp; CREATIVE FINDS</small></span>
+  </a>
+  <nav class="club-nav" aria-label="Readers Club navigation">
+    <a href="#membership-benefits">Membership Benefits</a>
+    <a href="#apply">Join for Free</a>
+    <a href="#member-lookup-title">Already a Member?</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">THE BOOK SHELF READERS CLUB</span>
+      <h1>Read More.<br><em>Earn More.</em></h1>
+      <p>A free membership created for readers, curious minds and everyone who loves discovering something new. Become part of our community today and be among the first to enjoy Readers Club benefits as The Book Shelf grows.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container membership-policy">
+
+      <div class="policy-intro">
+        <span class="eyebrow">MEMBERSHIP & REWARDS</span>
+        <h2>Welcome to The Book Shelf Readers Club!</h2>
+        <p>Our membership is free and designed to reward our valued customers.</p>
+      </div>
+
+      <section class="policy-panel" style="margin:0 auto 30px" aria-labelledby="about-tbs-title">
+        <h2 id="about-tbs-title">A Little About The Book Shelf</h2>
+        <p>The Book Shelf is a neighbourhood destination for books, board games, thoughtful gifts and creative finds. We believe in making it easier for people to discover good books, spend meaningful time together and find something inspiring for every age and occasion.</p>
+        <h2>We’re Building Something for You</h2>
+        <p>Our physical bookstore and full online shopping website are currently in development. While we prepare both experiences, you can join The Book Shelf Readers Club for free today.</p>
+        <p>By becoming a member now, you can get a head start on your membership. Once our physical store and online store are ready, your Readers Club membership will help you enjoy eligible rewards, loyalty points and member offers across our in-store and online shopping experiences, subject to the applicable membership terms.</p>
+        <div class="policy-highlight"><p><strong>Join now, stay connected, and be part of The Book Shelf from the beginning.</strong> Membership is free. Applications are reviewed by our team before activation.</p></div>
+      </section>
+
+      <!-- EXISTING MEMBER LOGIN / PROFILE -->
+      <section class="member-lookup-wrap" aria-labelledby="member-lookup-title">
+        <div class="member-lookup-card">
+          <span class="eyebrow">READERS CLUB MEMBER</span>
+          <h2 id="member-lookup-title">Already a Member?</h2>
+          <p>Enter your Membership ID and registered mobile number to view your membership details, loyalty points and account information.</p>
+
+          <form id="member-lookup-form">
+            <div class="membership-form-grid">
+              <label class="membership-field">
+                Membership ID *
+                <input
+                  id="lookup-member-id"
+                  name="memberId"
+                  type="text"
+                  placeholder="TBS-XXXXXX"
+                  maxlength="10"
+                  autocomplete="off"
+                  required
+                >
+              </label>
+
+              <label class="membership-field">
+                Registered Mobile Number *
+                <input
+                  id="lookup-mobile"
+                  name="mobile"
+                  type="tel"
+                  inputmode="tel"
+                  placeholder="98XXXXXXXX"
+                  maxlength="14"
+                  autocomplete="tel"
+                  required
+                >
+              </label>
+            </div>
+
+            <button class="membership-submit" id="member-lookup-submit" type="submit">
+              View My Membership
+            </button>
+
+            <div id="member-lookup-message" class="membership-form-message" role="status" aria-live="polite"></div>
+          </form>
+
+          <div id="member-profile" class="member-profile" aria-live="polite">
+            <div class="member-profile-heading">
+              <h3 id="profile-name">Member Name</h3>
+              <p>THE BOOK SHELF READERS CLUB</p>
+            </div>
+
+            <div class="member-profile-grid" id="member-profile-fields"></div>
+
+            <div class="member-points">
+              <span>Available Loyalty Points</span>
+              <strong id="profile-points">0</strong>
+            </div>
+
+            <p class="member-profile-note">
+              This information is private. It is displayed after verification using your Membership ID and registered mobile number.
+            </p>
+          </div>
+
+          <p class="membership-form-note">
+            Forgot your Membership ID? Please contact The Book Shelf with your registered mobile number.
+          </p>
+        </div>
+      </section>
+
+      <!-- NEW MEMBERSHIP APPLICATION -->
+      <section class="membership-form-wrap" id="apply" aria-labelledby="membership-apply-title">
+        <div class="membership-form-card">
+          <span class="eyebrow">JOIN FOR FREE</span>
+          <h2 id="membership-apply-title">Apply for Free Membership</h2>
+          <p>Become a member of The Book Shelf Readers Club. Fill in your details below to register for free lifetime membership.</p>
+
+          <form id="membership-application-form">
+            <div class="membership-form-grid">
+
+              <label class="membership-field">
+                Full Name *
+                <input name="fullName" type="text" autocomplete="name" placeholder="Enter your full name" maxlength="100" required>
+              </label>
+
+              <label class="membership-field">
+                Mobile Number *
+                <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX" pattern="(?:\+977[- ]?)?9[6-8][0-9]{8}" title="Enter a valid 10-digit Nepal mobile number" maxlength="14" required>
+              </label>
+
+              <label class="membership-field">
+                Email Address (Optional)
+                <input name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="150">
+              </label>
+
+              <label class="membership-field">
+                Birthday (Optional)
+                <input name="birthday" type="date" autocomplete="bday">
+              </label>
+
+            </div>
+
+            <label class="membership-consent">
+              <input type="checkbox" name="privacyConsent" value="yes" required>
+              <span>I have read and agree to the <a href="readers-club-privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="readers-club-terms.html" target="_blank" rel="noopener">Readers Club Terms &amp; Conditions</a>. *</span>
+            </label>
+
+            <button class="membership-submit" id="membership-submit" type="submit">
+              Submit Membership Application
+            </button>
+
+            <div id="membership-form-message" class="membership-form-message" role="status" aria-live="polite"></div>
+
+            <p class="membership-form-note">
+              Your details will be used to process your Readers Club application and manage membership-related updates. Membership is free. Your membership becomes active after our team reviews and approves your application.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- MEMBERSHIP POLICY -->
+      <article class="policy-panel" id="membership-benefits">
+
+        <h2>Membership Benefits</h2>
+        <ul>
+          <li>Free Lifetime Membership.</li>
+          <li>Earn Loyalty Points on eligible purchases.</li>
+          <li>Redeem Points on future purchases.</li>
+          <li>Receive special offers and updates.</li>
+        </ul>
+
+        <h2>Loyalty Points</h2>
+        <div class="policy-highlight">
+          <p><strong>Grand Opening Offer:</strong> Earn 1 Point for every Rs. 100 spent on eligible purchases.</p>
+          <p><strong>Regular Offer:</strong> Earn 1 Point for every Rs. 200 spent on eligible purchases thereafter.</p>
+          <p><strong>Point Value:</strong> 1 Point = Rs. 5.</p>
+        </div>
+
+        <ul>
+          <li>Minimum redemption: 20 Points.</li>
+          <li>Maximum redemption: 20% of eligible purchase value.</li>
+          <li>Points never expire.</li>
+        </ul>
+
+        <h2>Special Book Offer</h2>
+        <p>Selected books are eligible for an additional 5% discount during the Grand Opening promotional period.</p>
+
+        <h2>Terms & Conditions</h2>
+        <ul>
+          <li>Membership is free and non-transferable.</li>
+          <li>Points cannot be exchanged for cash.</li>
+          <li>Points are earned after successful payment.</li>
+          <li>Points cannot be earned on amounts paid using redeemed Points.</li>
+          <li>Points earned or redeemed will be adjusted in case of returns or cancellations.</li>
+          <li>Promotional discounts cannot be combined with Points redemption on the same discounted product.</li>
+          <li>The Book Shelf reserves the right to update promotional offers and membership terms with appropriate notice.</li>
+        </ul>
+
+        <p class="policy-thanks">Thank you for being a part of The Book Shelf Readers Club!</p>
+      </article>
+
+      <!-- Reader Share Rewards details are available on the dedicated page. -->
+
+    </div>
+  </section>
+</main>
+
+<footer class="club-footer">
+  <strong>The Book Shelf Readers Club</strong>
+  <span>Gwarko · Lalitpur · Nepal</span>
+  <small>Books &amp; Creative Finds</small>
+  <span><b>PAN:</b> 108483925</span>
+  <nav class="club-footer-links" aria-label="Legal information">
+    <a href="readers-club-privacy.html">Privacy Policy</a>
+    <a href="readers-club-terms.html">Membership Terms &amp; Conditions</a>
+  </nav>
+  <small>© 2027 The Book Shelf. All rights reserved.</small>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+
+<script>
+(function () {
+  'use strict';
+
+  const WORKER_URL = 'https://the-bookshelf-tracking-api.thebookshelf-nepal.workers.dev';
+
+  /* ---------------------------------------
+     COMMON HELPERS
+  --------------------------------------- */
+
+  function showMessage(element, text, type) {
+    if (!element) return;
+
+    element.textContent = text;
+    element.className = 'membership-form-message is-visible ' +
+      (type === 'success' ? 'is-success' : 'is-error');
+  }
+
+  function clearMessage(element) {
+    if (!element) return;
+    element.textContent = '';
+    element.className = 'membership-form-message';
+  }
+
+  function normalizeMobile(value) {
+    let mobile = String(value || '').trim().replace(/[\s-]/g, '');
+
+    if (mobile.startsWith('+977')) {
+      mobile = mobile.slice(4);
+    } else if (mobile.startsWith('977') && mobile.length === 13) {
+      mobile = mobile.slice(3);
+    }
+
+    return mobile;
+  }
+
+  function formatDate(value) {
+    if (!value) return '';
+
+    const text = String(value).trim();
+
+    // Handle YYYY-MM-DD without timezone shifting.
+    const match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+    if (match) {
+      return match[3] + '/' + match[2] + '/' + match[1];
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return text;
+
+    return date.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+  }
+
+  function addProfileField(container, label, value) {
+    if (value === null || value === undefined || String(value).trim() === '') {
+      return;
+    }
+
+    const item = document.createElement('div');
+    item.className = 'member-profile-item';
+
+    const labelElement = document.createElement('span');
+    labelElement.className = 'member-profile-label';
+    labelElement.textContent = label;
+
+    const valueElement = document.createElement('span');
+    valueElement.className = 'member-profile-value';
+    valueElement.textContent = String(value);
+
+    item.appendChild(labelElement);
+    item.appendChild(valueElement);
+    container.appendChild(item);
+  }
+
+  function getProfileStatus(status) {
+    const value = String(status || '').trim();
+    const normalized = value.toLowerCase();
+
+    const span = document.createElement('span');
+    span.className = 'member-status';
+
+    if (
+      normalized.includes('inactive') ||
+      normalized.includes('expired') ||
+      normalized.includes('suspend')
+    ) {
+      span.classList.add('inactive');
+    } else if (
+      normalized.includes('pending')
+    ) {
+      span.classList.add('pending');
+    }
+
+    span.textContent = value || 'Active';
+    return span;
+  }
+
+  /* ---------------------------------------
+     MEMBER PROFILE VERIFICATION
+  --------------------------------------- */
+
+  const lookupForm = document.getElementById('member-lookup-form');
+  const lookupButton = document.getElementById('member-lookup-submit');
+  const lookupMessage = document.getElementById('member-lookup-message');
+  const profileBox = document.getElementById('member-profile');
+  const profileName = document.getElementById('profile-name');
+  const profileFields = document.getElementById('member-profile-fields');
+  const profilePoints = document.getElementById('profile-points');
+
+  function clearProfile() {
+    profileBox.classList.remove('is-visible');
+    profileFields.replaceChildren();
+    profileName.textContent = '';
+    profilePoints.textContent = '0';
+  }
+
+  function displayMemberProfile(member) {
+    clearProfile();
+
+    const name = member.name || member.fullName || 'Readers Club Member';
+    profileName.textContent = name;
+
+    addProfileField(profileFields, 'Membership ID', member.code || member.memberId);
+    addProfileField(profileFields, 'Mobile Number', member.phone || member.mobile);
+    addProfileField(profileFields, 'Email Address', member.email);
+    addProfileField(profileFields, 'Birthday', formatDate(member.birthday));
+    addProfileField(profileFields, 'Membership Type', member.membershipType);
+
+    if (member.membershipStatus || member.status) {
+      const item = document.createElement('div');
+      item.className = 'member-profile-item';
+
+      const label = document.createElement('span');
+      label.className = 'member-profile-label';
+      label.textContent = 'Membership Status';
+
+      item.appendChild(label);
+      item.appendChild(getProfileStatus(member.membershipStatus || member.status));
+      profileFields.appendChild(item);
+    }
+
+    addProfileField(profileFields, 'Member Since', formatDate(member.joinDate || member.createdAt));
+    addProfileField(profileFields, 'Subscription Start', formatDate(member.subscriptionStartDate));
+    addProfileField(profileFields, 'Subscription Expiry', formatDate(member.subscriptionExpiryDate));
+
+    const purchasesValue = member.totalPurchases ?? member.purchaseCount ?? member.total_orders ?? 0;
+    addProfileField(profileFields, 'Total Purchases', Number(purchasesValue || 0).toLocaleString('en-IN'));
+
+    const spentValue = member.totalSpent ?? member.totalAmountSpent ?? member.total_spent ?? 0;
+    addProfileField(
+      profileFields,
+      'Total Amount Spent',
+      'Rs. ' + Number(spentValue || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })
+    );
+    if (member.syncedAt || member.updatedAt) {
+      addProfileField(profileFields, 'Last POS Sync', formatDate(member.syncedAt || member.updatedAt));
+    }
+
+    const points = Number(member.points || 0);
+    profilePoints.textContent = Number.isFinite(points) ? points.toLocaleString('en-IN') : '0';
+
+    profileBox.classList.add('is-visible');
+  }
+
+  if (lookupForm) {
+    lookupForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      clearProfile();
+      clearMessage(lookupMessage);
+
+      if (!lookupForm.reportValidity()) return;
+
+      const memberId = String(
+        document.getElementById('lookup-member-id').value || ''
+      ).trim().toUpperCase();
+
+      const mobile = normalizeMobile(
+        document.getElementById('lookup-mobile').value
+      );
+
+      if (!/^TBS-[A-Z0-9]{6}$/.test(memberId)) {
+        showMessage(
+          lookupMessage,
+          'Please enter a valid Membership ID (e.g. TBS-ABC123).',
+          'error'
+        );
+        return;
+      }
+
+      if (!/^9[6-8][0-9]{8}$/.test(mobile)) {
+        showMessage(
+          lookupMessage,
+          'Please enter the registered Nepal mobile number.',
+          'error'
+        );
+        return;
+      }
+
+      lookupButton.disabled = true;
+      lookupButton.textContent = 'Verifying Membership…';
+
+      try {
+        const response = await fetch(WORKER_URL + '/api/membership/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          cache: 'no-store',
+          body: JSON.stringify({
+            memberId: memberId,
+            mobile: mobile
+          })
+        });
+
+        let result = {};
+
+        try {
+          result = await response.json();
+        } catch (parseError) {
+          throw new Error('Invalid server response.');
+        }
+
+        if (response.status === 429) {
+          throw new Error('Too many attempts. Please wait a little while and try again.');
+        }
+
+        if (!response.ok || result.success === false) {
+          throw new Error('Membership ID or registered mobile number could not be verified. Please check your details.');
+        }
+
+        const member = result.member || result.data || result.profile || result;
+        if (member && member.member && typeof member.member === 'object') Object.assign(member, member.member);
+
+        if (!member || !(member.code || member.memberId || member.name || member.fullName)) {
+          throw new Error('Membership details could not be loaded. Please contact The Book Shelf.');
+        }
+
+        displayMemberProfile(member);
+
+        showMessage(
+          lookupMessage,
+          'Membership verified successfully. Your details are shown below.',
+          'success'
+        );
+
+      } catch (error) {
+        console.error('Membership verification failed:', error);
+
+        showMessage(
+          lookupMessage,
+          error.message || 'Unable to verify your membership. Please try again.',
+          'error'
+        );
+
+      } finally {
+        lookupButton.disabled = false;
+        lookupButton.textContent = 'View My Membership';
+      }
+    });
+  }
+
+  /* ---------------------------------------
+     NEW MEMBERSHIP APPLICATION
+     Existing Firebase submission preserved
+  --------------------------------------- */
+
+  const form = document.getElementById('membership-application-form');
+
+  if (form) {
+    const button = document.getElementById('membership-submit');
+    const message = document.getElementById('membership-form-message');
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCmUQg4B1MiDzKw9RDpESH06-Dt59y2KEM",
+      authDomain: "the-bookshelf-pos.firebaseapp.com",
+      projectId: "the-bookshelf-pos",
+      storageBucket: "the-bookshelf-pos.firebasestorage.app",
+      messagingSenderId: "14724224620",
+      appId: "1:14724224620:web:680ec6955c34e4b6e56a49",
+      measurementId: "G-EVDMKETF2N"
+    };
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      clearMessage(message);
+
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+
+      const fullName = String(data.get('fullName') || '')
+        .trim()
+        .replace(/\s+/g, ' ');
+
+      const mobile = normalizeMobile(data.get('mobile'));
+
+      const email = String(data.get('email') || '')
+        .trim()
+        .toLowerCase();
+
+      const birthday = String(data.get('birthday') || '').trim();
+
+      if (!/^9[6-8][0-9]{8}$/.test(mobile)) {
+        showMessage(
+          message,
+          'Please enter a valid Nepal mobile number (e.g. 98XXXXXXXX).',
+          'error'
+        );
+        return;
+      }
+
+      if (birthday && birthday > new Date().toISOString().slice(0, 10)) {
+        showMessage(message, 'Birthday cannot be in the future.', 'error');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Submitting…';
+
+      try {
+        if (!window.firebase) {
+          throw new Error('Firebase could not load. Please check your internet connection and try again.');
+        }
+
+        const app = firebase.apps.length
+          ? firebase.app()
+          : firebase.initializeApp(firebaseConfig);
+
+        await app.firestore()
+          .collection('readers_club_memberships')
+          .add({
+            fullName: fullName,
+            mobile: mobile,
+            email: email,
+            birthday: birthday,
+            membershipType: 'Free Lifetime Membership',
+            status: 'pending',
+            source: 'website',
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+        form.reset();
+
+        showMessage(
+          message,
+          'Thank you! Your free membership application has been submitted successfully. Once your application is reviewed and approved, your Membership ID will be sent to your registered email address or mobile number.',
+          'success'
+        );
+
+      } catch (error) {
+        console.error('Membership application submission failed:', error);
+
+        const permissionError = error && (
+          error.code === 'permission-denied' ||
+          String(error.message || '').toLowerCase().includes('permission')
+        );
+
+        showMessage(
+          message,
+          permissionError
+            ? 'Your form is ready, but Firebase is not allowing membership submissions yet. Please ask the website administrator to enable create access for readers_club_memberships.'
+            : 'Sorry, we could not submit your application. Please check your internet connection and try again.',
+          'error'
+        );
+
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Submit Membership Application';
+      }
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
